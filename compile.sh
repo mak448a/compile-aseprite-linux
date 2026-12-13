@@ -82,7 +82,9 @@ elif [[ $os_name == *"Debian"* ]] || [[ $os_name == *"Ubuntu"* ]] || [[ $os_name
 elif [[ $os_name == *"Arch"* ]] || [[ $os_name == *"Manjaro"* ]] || [[ $os_name == *"Cachy"* ]]; then
     package_man="pacman"
 else
-    echo "Unsupported distro! Currently it supports apt, dnf, or pacman. You can manually override this by downloading this script and running it with 'chmod +x compile.sh' and then 'PACKAGE_MANAGER=apt ./compile.sh.' You can also open an issue ticket."
+    echo "Unsupported distro! Currently it supports apt, dnf, and pacman."
+    echo "You can manually override this by downloading this script and running it with 'chmod +x compile.sh' and then 'PACKAGE_MANAGER=apt ./compile.sh.'"
+    echo "You can also open an issue ticket if your package manager isn't here."
     echo "Stopped installation!"
     exit 1
 fi
