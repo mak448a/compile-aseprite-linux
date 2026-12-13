@@ -64,18 +64,34 @@ echo "${FILE} decompresed."
 
 # Check distro
 os_name=$(grep 'NAME=' /etc/os-release | head -n 1 | sed 's/NAME=//' | tr -d '"')
+os_variant=$(grep '^VARIANT_ID=' /etc/os-release --max-count 1 | cut -c12-)
+
+# Check for atomic distros
+case "$os_variant" in
+    'kinoite' | 'silverblue' | "sway-atomic" | "budgie-atomic" | "cosmic-atomic")
+        echo "You are using an atomic distro. Please install DistroBox and run the script inside a container."
+        os_name='unsupported'
+        ;;
+esac
 
 # Assign package manager to a variable
 if [[ "$os_name" == *"Fedora"* ]] || [[ $os_name == *"Nobara"* ]]; then
     package_man="dnf"
 elif [[ $os_name == *"Debian"* ]] || [[ $os_name == *"Ubuntu"* ]] || [[ $os_name == *"Mint"* ]]; then
     package_man="apt"
-elif [[ $os_name == *"Arch"* ]] || [[ $os_name == *"Manjaro"* ]]; then
+elif [[ $os_name == *"Arch"* ]] || [[ $os_name == *"Manjaro"* ]] || [[ $os_name == *"Cachy"* ]]; then
     package_man="pacman"
 else
-    echo "Unsupported distro! If your distro supports APT, DNF or PACMAN, please manually modify the script to set os_name='Ubuntu' for apt, os_name='Fedora' for dnf or os_name='Arch' for pacman. You can also open an issue ticket."
+    echo "Unsupported distro! Currently it supports apt, dnf, and pacman."
+    echo "You can manually override this by downloading this script and running it with 'chmod +x compile.sh' and then 'PACKAGE_MANAGER=apt ./compile.sh.'"
+    echo "You can also open an issue ticket if your package manager isn't here."
     echo "Stopped installation!"
     exit 1
+fi
+
+# User override for package manager
+if [[ "$PACKAGE_MANAGER" != "" ]] ; then
+    package_man="$PACKAGE_MANAGER"
 fi
 
 echo "Enter sudo password to install dependencies. This is also a good time to plug in your computer, since compiling will take a long time."
