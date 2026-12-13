@@ -70,7 +70,7 @@ os_variant=$(grep '^VARIANT_ID=' /etc/os-release --max-count 1 | cut -c12-)
 case "$os_variant" in
     'kinoite' | 'silverblue' | "sway-atomic" | "budgie-atomic" | "cosmic-atomic")
         echo "You are using an atomic distro. Please install DistroBox and run the script inside a container."
-        package_man='unsupported'
+        os_name='unsupported'
         ;;
 esac
 
